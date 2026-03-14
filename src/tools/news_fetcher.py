@@ -66,11 +66,8 @@ def fetch_rss_articles(sources: SourceConfigs, hours_back: int = 24) -> List[Art
 
 # Reddit requires a descriptive User-Agent; generic ones get 403.
 # Format: platform:app_id:version (by /u/username). Override via REDDIT_USER_AGENT_BY env.
-_DEFAULT_USER_AGENT = "python:ai-news-watcher:1.0 (by /u/ai-news-watcher)"
-
-
 def fetch_json_sources(sources: SourceConfigs) -> List[Article]:
-    by_part = os.environ.get("REDDIT_USER_AGENT_BY", "u/ai-news-watcher")
+    by_part = os.environ.get("REDDIT_USER_AGENT_BY", "u/Unlucky_Garden_321")
     user_agent = f"python:ai-news-watcher:1.0 (by /{by_part})"
     client = httpx.Client(timeout=10.0, follow_redirects=True)
     articles: List[Article] = []
