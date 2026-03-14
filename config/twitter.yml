@@ -1,0 +1,22 @@
+accounts:
+  - handle: "@sama"
+    note: "Sam Altman - OpenAI CEO"
+  - handle: "@dario_amodei"
+    note: "Dario Amodei - Anthropic CEO"
+  - handle: "@ylecun"
+    note: "Yann LeCun - Meta Chief AI Scientist"
+  - handle: "@karpathy"
+    note: "Andrej Karpathy - AI educator & researcher"
+  - handle: "@emollick"
+    note: "Ethan Mollick - AI in business & education"
+  - handle: "@AndrewYNg"
+    note: "Andrew Ng - DeepLearning.AI founder"
+  - handle: "@huggingface"
+    note: "HuggingFace official updates"
+  - handle: "@LangChainAI"
+    note: "LangChain official updates"
+
+min_likes: 500
+min_retweets: 200
+window_hours: 24
+

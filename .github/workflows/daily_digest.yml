@@ -1,0 +1,53 @@
+name: AI News Watcher Daily Digest
+
+on:
+  schedule:
+    # 08:00 ICT ≈ 01:00 UTC
+    - cron: "0 1 * * *"
+  workflow_dispatch: {}
+
+jobs:
+  run-digest:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          load: true
+          tags: ai-news-watcher:latest
+
+      - name: Run digest
+        run: |
+          mkdir -p outputs
+          docker run --rm \
+            -e ANTHROPIC_API_KEY="${{ secrets.ANTHROPIC_API_KEY }}" \
+            -e OPENAI_API_KEY="${{ secrets.OPENAI_API_KEY }}" \
+            -e LLM_PROVIDER="${{ secrets.LLM_PROVIDER }}" \
+            -e LANGCHAIN_API_KEY="${{ secrets.LANGCHAIN_API_KEY }}" \
+            -e LANGCHAIN_TRACING_V2="${{ secrets.LANGCHAIN_TRACING_V2 }}" \
+            -e LANGCHAIN_PROJECT=ai-news-watcher \
+            -e LINKEDIN_ACCESS_TOKEN="${{ secrets.LINKEDIN_ACCESS_TOKEN }}" \
+            -e LINKEDIN_ORG_ID="${{ secrets.LINKEDIN_ORG_ID }}" \
+            -e TELEGRAM_BOT_TOKEN="${{ secrets.TELEGRAM_BOT_TOKEN }}" \
+            -e TELEGRAM_CHAT_ID="${{ secrets.TELEGRAM_CHAT_ID }}" \
+            -e PUBLISH_ENABLED="${{ secrets.PUBLISH_ENABLED }}" \
+            -e MIN_QUALITY_FOR_PUBLISH="${{ secrets.MIN_QUALITY_FOR_PUBLISH }}" \
+            -e MAX_REVISIONS="${{ secrets.MAX_REVISIONS }}" \
+            -v "${{ github.workspace }}/outputs:/app/outputs" \
+            ai-news-watcher:latest
+
+      - name: Upload digest artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: digest-${{ github.run_id }}
+          path: outputs/
+          retention-days: 30
