@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import logging
+import os
 from datetime import datetime, timedelta, timezone
 from typing import List, Optional
 
@@ -63,14 +64,21 @@ def fetch_rss_articles(sources: SourceConfigs, hours_back: int = 24) -> List[Art
     return articles
 
 
+# Reddit requires a descriptive User-Agent; generic ones get 403.
+# Format: platform:app_id:version (by /u/username). Override via REDDIT_USER_AGENT_BY env.
+_DEFAULT_USER_AGENT = "python:ai-news-watcher:1.0 (by /u/ai-news-watcher)"
+
+
 def fetch_json_sources(sources: SourceConfigs) -> List[Article]:
+    by_part = os.environ.get("REDDIT_USER_AGENT_BY", "u/ai-news-watcher")
+    user_agent = f"python:ai-news-watcher:1.0 (by /{by_part})"
     client = httpx.Client(timeout=10.0, follow_redirects=True)
     articles: List[Article] = []
 
     try:
         for src in sources.json_sources:
             try:
-                resp = client.get(src.url, headers={"User-Agent": "ai-news-watcher"})
+                resp = client.get(src.url, headers={"User-Agent": user_agent})
                 resp.raise_for_status()
             except httpx.HTTPStatusError as exc:
                 logger.warning("fetch_json_sources: %s returned %s, skipping", src.url, exc.response.status_code)
