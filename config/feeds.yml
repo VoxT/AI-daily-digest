@@ -20,15 +20,62 @@ rss_feeds:
   - name: Meta
     category: news
     url: https://ai.meta.com/blog/feed
+  # Community-oriented RSS (alternatives to Reddit; work in CI)
+  - name: LessWrong
+    category: community
+    url: https://www.lesswrong.com/feed.xml
+  - name: Lobste.rs
+    category: community
+    url: https://lobste.rs/rss
+  - name: Dev.to AI
+    category: community
+    url: https://dev.to/feed/tag/ai
+  - name: Dev.to Machine Learning
+    category: community
+    url: https://dev.to/feed/tag/machinelearning
+  - name: Medium AI
+    category: community
+    url: https://medium.com/feed/tag/artificial-intelligence
+  - name: Medium Machine Learning
+    category: community
+    url: https://medium.com/feed/tag/machine-learning
 
 json_sources:
+  # Community: Hacker News (works in CI) + Reddit (skipped in CI)
   - name: Hacker News AI
     category: community
     url: https://hn.algolia.com/api/v1/search?tags=ai
+  - name: Hacker News LLM
+    category: community
+    url: https://hn.algolia.com/api/v1/search?query=llm
+  - name: Hacker News Machine Learning
+    category: community
+    url: https://hn.algolia.com/api/v1/search?query=machine+learning
   - name: Reddit r/MachineLearning
     category: community
     url: https://www.reddit.com/r/MachineLearning.json
   - name: Reddit r/LocalLLaMA
     category: community
     url: https://www.reddit.com/r/LocalLLaMA.json
+  - name: Reddit r/OpenAI
+    category: community
+    url: https://www.reddit.com/r/OpenAI.json
+  - name: Reddit r/LangChain
+    category: community
+    url: https://www.reddit.com/r/LangChain.json
+  - name: Reddit r/LLMs
+    category: community
+    url: https://www.reddit.com/r/LLMs.json
+  - name: Reddit r/deeplearning
+    category: community
+    url: https://www.reddit.com/r/deeplearning.json
+  - name: Reddit r/artificial
+    category: community
+    url: https://www.reddit.com/r/artificial.json
+  - name: Reddit r/ChatGPT
+    category: community
+    url: https://www.reddit.com/r/ChatGPT.json
+  - name: Reddit r/singularity
+    category: community
+    url: https://www.reddit.com/r/singularity.json
 

@@ -65,15 +65,22 @@ def fetch_rss_articles(sources: SourceConfigs, hours_back: int = 24) -> List[Art
 
 
 # Reddit requires a descriptive User-Agent; generic ones get 403.
-# Format: platform:app_id:version (by /u/username). Override via REDDIT_USER_AGENT_BY env.
+# Reddit also blocks many data-center IPs (e.g. GitHub Actions); skip Reddit in CI.
 def fetch_json_sources(sources: SourceConfigs) -> List[Article]:
+    json_sources = list(sources.json_sources)
+    if os.environ.get("CI") == "true":
+        reddit = [s for s in json_sources if "reddit.com" in s.url]
+        json_sources = [s for s in json_sources if "reddit.com" not in s.url]
+        if reddit:
+            logger.info("fetch_json_sources: skipping %d Reddit source(s) in CI (Reddit blocks data-center IPs)", len(reddit))
+
     by_part = os.environ.get("REDDIT_USER_AGENT_BY", "u/Unlucky_Garden_321")
     user_agent = f"python:ai-news-watcher:1.0 (by /{by_part})"
     client = httpx.Client(timeout=10.0, follow_redirects=True)
     articles: List[Article] = []
 
     try:
-        for src in sources.json_sources:
+        for src in json_sources:
             try:
                 resp = client.get(src.url, headers={"User-Agent": user_agent})
                 resp.raise_for_status()
@@ -135,7 +142,7 @@ def fetch_json_sources(sources: SourceConfigs) -> List[Article]:
     finally:
         client.close()
 
-    logger.info("fetch_json_sources: fetched %d items from %d json sources", len(articles), len(sources.json_sources))
+    logger.info("fetch_json_sources: fetched %d items from %d json sources", len(articles), len(json_sources))
     return articles
 
 
